@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Редагувати товар{% endblock %}
+{% block content %}
+
+<div class="page-container">
+  <h1 class="page-title centered">Редагувати товар</h1>
+
+  <!-- ОДНА картка для обох форм -->
+  <div class="form-card">
+
+    <!-- 1. Форма редагування товару -->
+    <form method="post" enctype="multipart/form-data">
+
+      <div class="form-row">
+        <label for="name">Назва</label>
+        <input type="text" id="name" name="name" value="{{ product.name }}" required>
+      </div>
+
+      <div class="form-row">
+        <label for="price">Ціна</label>
+        <input type="number" id="price" name="price" step="0.01" min="0"
+               value="{{ product.price }}" required>
+      </div>
+
+      <div class="form-row">
+        <label for="quantity">Кількість</label>
+        <input type="number" id="quantity" name="quantity" min="0"
+               value="{{ product.quantity }}" required>
+      </div>
+
+      <div class="form-row">
+        <label for="photo">Фото</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+      </div>
+
+      <div class="form-row">
+        <label>Поточне фото</label>
+        {% if product.image_path %}
+          <div class="current-photo">
+            <img src="{{ url_for('static', filename=product.image_path[7:]) }}"
+                 alt="Фото товару"
+                 class="current-photo__img">
+          </div>
+        {% else %}
+          <div class="current-photo">
+            <img src="{{ url_for('static', filename='no_photo.png') }}"
+                 alt="Немає фото"
+                 class="current-photo__img current-photo__img--placeholder">
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Кнопки "Назад" + "Зберегти" праворуч -->
+      <div class="form-actions two-buttons edit-product-actions__right">
+        <a href="{{ url_for('products') }}" class="btn btn--secondary">← Назад</a>
+        <button type="submit" class="btn btn--primary">Зберегти</button>
+      </div>
+
+    </form>
+
+    <!-- 2. Форма видалення фото в тому ж блоці, зліва -->
+    {% if product.image_path %}
+      <form action="{{ url_for('delete_product_photo', product_id=product.id) }}"
+            method="post"
+            onsubmit="return confirm('Видалити фото?');"
+            class="inline-form edit-product-delete-form">
+        <button type="submit" class="btn btn--danger btn-sm current-photo__btn">
+          Видалити фото
+        </button>
+      </form>
+    {% endif %}
+
+  </div>  <!-- кінець .form-card -->
+
+</div>
+{% endblock %}
